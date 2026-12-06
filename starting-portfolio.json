@@ -1,0 +1,54 @@
+{
+  "baseline": [
+    {
+      "event": "Essence 2027",
+      "next": 75000,
+      "stage": "evidence",
+      "credit": 30000,
+      "base": 100000,
+      "gap": 5000,
+      "target": 35000,
+      "ready": false
+    },
+    {
+      "event": "Peachtree Youth Games",
+      "next": 40000,
+      "stage": "ready",
+      "credit": 28000,
+      "base": 50000,
+      "gap": 0,
+      "target": 20000,
+      "ready": true
+    },
+    {
+      "event": "Westside Arts Weekend",
+      "next": 60000,
+      "stage": "hold",
+      "credit": 36000,
+      "base": 150000,
+      "gap": 9000,
+      "target": 45000,
+      "ready": false
+    }
+  ],
+  "totals": {
+    "award": 1350000,
+    "drawn": 360000,
+    "remaining": 990000,
+    "next": 175000,
+    "eligible": 40000,
+    "held": 135000,
+    "signed": 0,
+    "credit": 94000,
+    "base": 300000,
+    "target": 100000,
+    "gap": 14000,
+    "paid": 288000,
+    "orders": 300000,
+    "matched": 11,
+    "count": 12,
+    "timely": 10,
+    "access": 420,
+    "delivered": 310
+  }
+}

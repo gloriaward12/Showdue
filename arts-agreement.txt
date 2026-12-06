@@ -1,0 +1,15 @@
+Event: Westside Arts Weekend
+Agreement: WA-AGR
+Version: Base agreement
+§1. The authorized award is $450,000.
+§2. The next mobilization installment is $60,000.
+§3. Verified local and minority business participation must reach 30% of signed work orders.
+§4. Subcontractors must be paid within 3 business days after the prime receives funds.
+§5. Count a qualifying firm once only when a bank settlement matches its invoice, certification is active at award and payment, and field evidence confirms a commercially useful function.
+§6. Hold the installment for unmatched payments, a participation shortfall, or late settlements. Only the funder may sign a release after independent verification.
+§7. Reserve 200 community access places.
+§8. Partners must deliver hourly transaction exports, reconcile settlements to bank deposits, and submit corrections as new records.
+§9. The funder retains data rights. Partners must support audit, public records review, and standard-format export at exit.
+§10. Raw transaction-level API access is included at no extra charge. Partners may not resell or reuse attendee data.
+§11. Partners must disclose subcontractors and provide uptime reports and on-site support during the event.
+§12. Collect attendee consent at sign-up. The retention period and service levels require written agreement before launch.

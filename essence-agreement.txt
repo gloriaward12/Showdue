@@ -1,4 +1,4 @@
-Event: Essence 2027
+Event: Lantern 2027
 Agreement: ES-AGR
 Version: Base agreement
 §1. The authorized award is $600,000.

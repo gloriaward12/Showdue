@@ -11,10 +11,26 @@ function options(items,sel){return items.map(([v,n])=>`<option value="${E(v)}"${
 function samplePage(){return model.active==='essence'}
 const mainKey='attest-cura-review-2027-v3';
 const defaultRules=()=>({share:35,days:3,clock:'prime',holdLate:true,base:'orders'});
-const baseEvent=()=>({city:'Atlanta',program:'Public event funding',name:'Essence 2027',core:newState(),rules:defaultRules(),tasks:{},benefits:{},jobs:{},ingests:{},corrections:[],profile:null,uploads:[],passMode:'closed',redemptions:[],visitors:900,spend:80,nights:140,seal:null});
+const baseEvent=()=>({city:'Atlanta',program:'Public event funding',name:'Lantern 2027',core:newState(),rules:defaultRules(),tasks:{},benefits:{},jobs:{},ingests:{},corrections:[],profile:null,uploads:[],passMode:'closed',redemptions:[],visitors:900,spend:80,nights:140,seal:null});
 function initial(){return {active:'essence',events:{essence:baseEvent()},notes:{},view:'portfolio',role:'review'}}
 let model=initial(), storageProblem=false;
-try{const stored=JSON.parse(localStorage.getItem(mainKey));if(stored&&stored.events?.essence&&stored.events[stored.active]&&roles[stored.role])model=stored}catch{}
+try{const stored=JSON.parse(localStorage.getItem(mainKey));if(stored&&stored.events?.essence&&stored.events[stored.active]&&roles[stored.role]){
+  const event=stored.events.essence;
+  const oldName='Essence 2027', newName='Lantern 2027';
+  if(event.name===oldName) event.name=newName;
+  const renameHeader=text=>typeof text==='string'?text.replace(/^Event: Essence 2027(?=\r?$)/m,'Event: '+newName):text;
+  if(event.contract){
+    for(const field of ['text','appliedText']) if(event.contract[field]) event.contract[field]=renameHeader(event.contract[field]);
+    if(event.contract.draft?.raw) event.contract.draft.raw=renameHeader(event.contract.draft.raw);
+  }
+  for(const record of event.fundingDecisions||[]){
+    if(record.basis?.event===oldName) record.basis.event=newName;
+    if(record.basis?.sourceText) record.basis.sourceText=renameHeader(record.basis.sourceText);
+  }
+  for(const entry of [...(event.core?.events||[]),...(event.directCase?.history||[])])
+    if(entry.actor==='Essence back office') entry.actor='Organizer back office';
+  model=stored;
+}}catch{}
 function ev(){return model.events[model.active]}
 function rules(){return ev().rules}
 function save(){try{localStorage.setItem(mainKey,JSON.stringify(model));storageProblem=false}catch{storageProblem=true}}

@@ -18,7 +18,7 @@ function secondaryScreen(k){
  if(k==='community')return panel('Community access reservations','April funding snapshot. Reservation counts come from a fictional allocation register.',list([['Community access places',`${x.delivered} of ${x.access} reserved · ${Math.max(0,x.access-x.delivered)} still to reserve.`,''],['Source',`ACCESS-${x.code} · current allocation register`,''],['Attendance','Requires separate admission evidence.','']]));
  if(k==='agents')return panel('Contract review','Read the event agreement and route interpreted obligations to a verifier.',`<div class="pad">${jump('contract','Read event contract')}</div>`);
  if(k==='partners')return panel('Source records for this event','Each bank and eligibility record belongs to an event-specific vendor packet.',transactions());
- if(k==='impact'||k==='pass')return panel('Awaiting event-day records','The April portfolio snapshot covers mobilization. Visitor-spend and Event Pass rehearsal records are available in the Essence 2027 workspace.',list([['Verified vendor payments',money(x.paid),''],['Visitor return','Estimate pending attendance, origin and spend inputs.','']]));
+ if(k==='impact'||k==='pass')return panel('Awaiting event-day records','The April portfolio snapshot covers mobilization. Visitor-spend and Event Pass rehearsal records are available in the Lantern 2027 workspace.',list([['Verified vendor payments',money(x.paid),''],['Visitor return','Estimate pending attendance, origin and spend inputs.','']]));
  return null
 }
 

@@ -1,4 +1,4 @@
-const roles={review:'Design reviewer',verifier:'Independent verifier',funder:'AFCRA / funder',city:'City oversight',organizer:'Essence back office',vendor:'Juniper vendor',agency:'Delivery agency',public:'Public view'};
+const roles={review:'Design reviewer',verifier:'Independent verifier',funder:'AFCRA / funder',city:'City oversight',organizer:'Organizer back office',vendor:'Juniper vendor',agency:'Delivery agency',public:'Public view'};
 const pages={
  overview:['Event overview','Funding, delivery and evidence for the selected event.'],
  desk:['Milestone review','Trace the first funding decision from a signed agreement to a verified settlement.'],
@@ -65,7 +65,7 @@ const feeds=[
  ['sam','Entity verification','SAM.gov where applicable','Entity reference, source timestamp, status','ENTITY-A14','Sample entity identifier matched to Juniper Print Co.'],
  ['rfid','RFID, gate access and POS','Intellitix, Elation, Tixr, Variable Constant (candidate via contact)','Gate/hour, scans, gross sales, vendor, top-ups and refunds','POS-D1','1,280 entries at North Gate. $18,400 gross POS sales, $400 refunds and $2,100 top-ups. Top-ups are excluded from sales.'],
  ['processor','Processor settlement','Cashless partner or separate certified processor','Batch, gross amount, refunds, fees, payout and bank deposit reference','SET-D1','Gross $18,400 less $400 refunds and $360 fees equals $17,640. Sample bank deposit DEP-D1 is $17,640.'],
- ['tickets','Ticketing','Essence’s incumbent ticketing provider','Tickets, ticket revenue and aggregate buyer ZIP','TKT-D1','2,000 sample tickets, $80,000 ticket revenue, 900 nonlocal buyer ZIPs. Buyers and attendees may differ.'],
+ ['tickets','Ticketing','The organizer’s incumbent ticketing provider','Tickets, ticket revenue and aggregate buyer ZIP','TKT-D1','2,000 sample tickets, $80,000 ticket revenue, 900 nonlocal buyer ZIPs. Buyers and attendees may differ.'],
  ['hotel','Hotel room blocks','Discover Atlanta housing provider, to confirm','Hotel, night, rooms picked up and rate','HTL-D1','140 room-nights picked up at a sample $160 rate. Room-block revenue is $22,400.'],
  ['visitors','Visitor and location analytics','Placer.ai, Zartico, Tourism Economics','Aggregate origin, counts and spend benchmark','VIS-D1','900 estimated nonlocal visitors in the illustrative study population. Spend assumption $80 per visitor, excluding lodging and tickets.'],
  ['pass','Event Pass','Citywide merchant network or open-loop program','Tokenized redemption, merchant, location type and settlement','PASS-D1','Two sample merchant profiles, one venue and one neighborhood. No card or personal data.'],

@@ -7,8 +7,8 @@ const compareMeasures={
 };
 const compareGroups=[
  ['all','All three events',['essence','youth','arts']],
- ['essence-youth','Essence + Peachtree',['essence','youth']],
- ['essence-arts','Essence + Westside',['essence','arts']],
+ ['essence-youth','Lantern + Peachtree',['essence','youth']],
+ ['essence-arts','Lantern + Westside',['essence','arts']],
  ['youth-arts','Peachtree + Westside',['youth','arts']]
 ];
 function goalResult(x,measure){

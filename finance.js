@@ -1,6 +1,6 @@
 
 const demos={
- essence:{code:'ES',name:'Essence 2027',award:600000,drawn:150000,next:75000,share:35,access:100,delivered:80,lead:'Organizer finance lead',deadline:'April 16',action:'Obtain Juniper’s bank settlement and verify the eligibility file.'},
+ essence:{code:'ES',name:'Lantern 2027',award:600000,drawn:150000,next:75000,share:35,access:100,delivered:80,lead:'Organizer finance lead',deadline:'April 16',action:'Obtain Juniper’s bank settlement and verify the eligibility file.'},
  youth:{code:'YG',name:'Peachtree Youth Games',award:300000,drawn:90000,next:40000,share:40,access:120,delivered:120,lead:'AFCRA funder approver',deadline:'April 15',action:'Review the four matched records and record the milestone decision.',vendors:[['East Point Timing',6000,true,2],['Southside Athletic Supply',22000,true,3],['Metro Field Care',12000,false,2],['Peachtree Rentals',10000,false,3]]},
  arts:{code:'WA',name:'Westside Arts Weekend',award:450000,drawn:120000,next:60000,share:30,access:200,delivered:110,lead:'Organizer compliance lead',deadline:'April 19',action:'Resolve the payment-date certification lapse and document the late settlement.',vendors:[['Westside Sign Studio',18000,true,5,'expired'],['Vine City Production',36000,true,2],['Gallery Lighting Co.',56000,false,3],['Metro Venue Services',40000,false,3]]}
 };

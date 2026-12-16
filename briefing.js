@@ -1,11 +1,7 @@
 
-const nameDirections={
- Showdue:{line:'For the funder and the vendor',copy:'What was promised, what came due, and who got paid? The name gives Kerry his opening question.'},
- Proofbeat:{line:'For the festival audience',copy:'The rhythm of an event, with a record of the payments and community commitments behind it.'},
- 'Civic Setlist':{line:'For a public agency',copy:'A recognizable lineup of commitments a city can check across festivals, sports and community events.'}
-};
-function displayBrand(){return Object.hasOwn(nameDirections,model.previewBrand)?model.previewBrand:'Showdue'}
-function nameStudio(){return panel('Try a name on the workspace','Choose a working name to preview it throughout this demo. Record your preference for Cura when you’re ready.',`<div class="nameDeck">${Object.entries(nameDirections).map(([name,v])=>`<article class="nameSample ${name===displayBrand()?'chosen':''}"><span>${E(v.line)}</span><h3>${E(name)}</h3><p>${E(v.copy)}</p><button type="button" class="action secondary" aria-pressed="${name===displayBrand()}" data-cmd="previewName" data-arg="${E(name)}">${name===displayBrand()?'Previewing '+E(name):'Preview '+E(name)}</button></article>`).join('')}</div><div class="pad">${btn('nameNote','Record naming feedback')}${model.brandReview?`<p class="decision">${E(model.brandReview.choice)} · ${E(model.brandReview.note||'Preference recorded')}</p>`:''}</div>`)}
+// Showdue is the established product name; previously saved name previews do not change it.
+function displayBrand(){return 'Showdue'}
+function nameStudio(){return panel('Showdue','The event verification and public funding accountability platform.',`<div class="pad"><div class="eyebrow">Product name</div><h2>Showdue</h2><p class="sub">What was promised, what came due, and who got paid?</p><div class="controls">${btn('nameNote','Record campaign feedback')}</div>${model.brandReview?.note?`<p class="decision">${E(model.brandReview.note)}</p>`:''}</div>`)}
 const meetingSteps=['Funding decision','Vendor protection','Pilot decision'];
 let meetingSlide=0;
 function meetingAmounts(){
@@ -57,5 +53,5 @@ function meetingExport(){
  const lines=[`${displayBrand()} | Funder briefing`,'Fictional April 14, 2027 review snapshot',`${money(t.eligible)} ready for signature · ${money(t.held)} on hold · ${money(t.signed)} signed in demo`,'',...rows.map(x=>`${x.name} — ${pct(x.actual)} verified / ${pct(x.share)} participation goal. ${money(x.gap)} short. ${money(x.next)} installment · ${x.state}.`),'','Proposed next decision','Confirm the pilot event, installment, approved budget, source owners, reviewer and signatory.','', 'Audience questions',...audienceQuestions.map(([q,a])=>q+'\n'+a),'','Follow-up',...(model.meetingNotes?.length?model.meetingNotes.map(n=>n.q+' | '+n.owner+' | '+(n.due||'Date to confirm')):['No additional questions recorded.'])];
  downloadFile(displayBrand().replaceAll(' ','_')+'_Board_Briefing.txt',lines.join('\n'))
 }
-const meetingHandlers={briefStep:s=>{if(!available('briefing')||!['0','1','2','3'].includes(s))return;meetingSlide=Number(s);move('briefing')},meetingAsk:captureMeetingQuestion,meetingExport,previewName:n=>{if(!available('campaign')||!Object.hasOwn(nameDirections,n))return;model.previewBrand=n;draw();announce(n+' is now previewed in the workspace.')}};
+const meetingHandlers={briefStep:s=>{if(!available('briefing')||!['0','1','2','3'].includes(s))return;meetingSlide=Number(s);move('briefing')},meetingAsk:captureMeetingQuestion,meetingExport};
 

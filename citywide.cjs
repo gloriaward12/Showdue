@@ -9,6 +9,9 @@ const run=code=>JSON.parse(JSON.stringify(vm.runInContext(code,ctx)));
 assert.equal(run('reqRows.length'),40);
 assert.equal(run('cityPaymentStats(citywide()).total'),150000);
 assert.equal(run('cityPaymentStats(citywide()).qualifying'),53000);
+assert.equal(run('cityPaymentStats(citywide()).onTime'),2);
+assert.equal(run("cityCalendarDays('2027-03-01','2027-04-07')"),37);
+assert.equal(run("cityBusinessDue('2027-04-14',5)"),'2027-04-21');
 assert.equal(run("claimDue('2027-04-14')"),'2027-04-28');
 assert.equal(run('cityGate(citywide()).release'),0);
 assert.equal(run("citySign(citywide(),'AFCRA-A')"),false);
@@ -20,6 +23,7 @@ assert.equal(run("citySign(citywide(),'AFCRA-A')"),false);
 assert.equal(run('citywide().decisions.length'),0);
 assert.equal(run("citySign(citywide(),'AFCRA-B')"),true);
 assert.equal(run('citywide().decisions[0].amount'),1000000);
+assert.equal(run('citywide().decisions[0].sourceRef'),'LOI-COMMITMENTS-01');
 assert.equal(run('citywide().installment'),2);
 assert.equal(run('citywide().verifiedMilestone=true;cityGate(citywide()).eligible'),false);
 run("citywide().claims[0].status='Paid';citywide().claims[0].funds='Organizer'");
@@ -47,6 +51,9 @@ for(const role of ['review','verifier','organizer','funder','city','agency','ven
    assert.ok(run(`moduleFns['${view}']()`).length>100,role+' '+view);
  }
 }
+assert.ok(run("model.role='review';citywideDelivery()").includes('80% (proposed)'));
+assert.ok(run('citywideDelivery()').includes('Producer payment schedule and readiness'));
+assert.ok(run('citywideAnnual()').includes('Cross-event annual scorecard'));
 assert.equal(run("model.active='youth';citywide().claims.length"),0);
 assert.equal(run('cityPublicSummary(citywide()).verifiedCityReceipts'),null);
 console.log('Verified 40 mapped requirements, claim clock, first installment commitments, independent verification, two distinct approvals, mediated holdback, own-funds gate, paid-dollar participation, V2 receipts and hotel totals, rewards deduplication/refund, public projection and event isolation.');

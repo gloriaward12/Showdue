@@ -1,6 +1,6 @@
 
 // Console navigation
-const workLabels={portfolio:'Funder report',compare:'Compare events',contract:'Contracts',vendorcase:'Vendor cases',briefing:'Board briefing'};
+const workLabels={portfolio:'Funder report',compare:'Compare events',contract:'Contracts',vendorcase:'Vendor cases',briefing:'Board briefing',standard:'2027 / 2028 scope'};
 const consoleState={mode:'board',query:'',tab:'decision',record:'',role:''};
 function consoleNavLink(key,label){
  return `<button type="button" data-cmd="jump" data-arg="${E(key)}"${key===model.view?' aria-current="page"':''}>${E(label)}</button>`;
